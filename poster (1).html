@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claire Lee 作品集</title>
+<meta name="claude:search" content="A bilingual personal portfolio site for an AI × Web3 product manager. Visitors browse a featured market-intelligence product, AI compliance tools, exchange PM case studies, project-management deliverables, work history, articles and contact links. Sky-blue and navy poster style with an illustrated blockchain hero, and a Chinese/English switch.">
+<meta name="description" content="Claire Lee — AI × Web3 產品 PM。十年以上技術產品與專案管理經驗，作品包含 MacroBrain、DeFi KYC Agent 與交易所 PM 案例。">
+<meta name="theme-color" content="#4fb3e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14476e" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--mute:light-dark(#4a5d73,#a3b6ca);--line:light-dark(#d9e5ee,#1e344b);--card:light-dark(#f3f8fc,#10223a);--sky:light-dark(#4fb3e8,#14476e);--skyink:light-dark(#10223a,#f2f8fd);--acc:#ff7a1a;--acc2:light-dark(#b04a00,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html[lang=en] .zh,html:not([lang=en]) .en{display:none!important}
+h1,h2,h3,h4{text-wrap:balance}p,li{text-wrap:pretty}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:8px;background:#10223a;color:#fff;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#featured"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid color-mix(in srgb,var(--skyink) 12%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);color:var(--skyink)}
+nav .me{font:600 19px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;font-size:15px;font-weight:500}
+nav .links a{text-decoration:none;white-space:nowrap}
+nav .links a:hover{text-decoration:underline}
+#lang{min-height:44px;min-width:64px;border:1.5px solid var(--skyink);background:transparent;color:var(--skyink);border-radius:22px;font:600 15px Inter,sans-serif;cursor:pointer}
+#lang:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.navmail{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#10223a;color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:820px){nav .links{display:none}}
+</style>
+<nav aria-label="主選單">
+  <div class="wrap">
+    <a class="me" href="#top" translate="no">Claire Lee</a>
+    <div class="links">
+      <a href="#featured"><span class="zh">代表作品</span><span class="en">Featured</span></a>
+      <a href="#products"><span class="zh">AI 與合規</span><span class="en">AI &amp; compliance</span></a>
+      <a href="#cases"><span class="zh">交易所案例</span><span class="en">Exchange cases</span></a>
+      <a href="#how"><span class="zh">工作方式</span><span class="en">How I work</span></a>
+      <a href="#pm"><span class="zh">專案管理</span><span class="en">Delivery</span></a>
+      <a href="#experience"><span class="zh">經歷</span><span class="en">Experience</span></a>
+      <a href="#writing"><span class="zh">文章</span><span class="en">Writing</span></a>
+    </div>
+    <a class="navmail" href="#contact"><span class="zh">聯絡我</span><span class="en">Contact</span></a>
+    <button id="lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--sky);color:var(--skyink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,58px);font-weight:700}
+.hero .role{font:600 clamp(20px,2.4vw,26px) Outfit,"Noto Sans TC",sans-serif;margin-top:14px}
+.hero .lead{font-size:17px;max-width:60ch;margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.figs b{display:block;font:700 clamp(24px,3vw,32px) Outfit,sans-serif}
+.figs span{font-size:13.5px;line-height:1.35;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:24px;font-weight:600;text-decoration:none;border:2px solid var(--skyink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#10223a}
+.hero svg{width:100%;height:auto;display:block}
+.fl1,.fl2,.fl3{animation:fl 6s ease-in-out 3;transform-box:fill-box}.fl2{animation-delay:-2s}.fl3{animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.open{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:14px;background:color-mix(in srgb,var(--skyink) 12%,transparent)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:520px;margin:0 auto}}
+@media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="open"><span class="zh">台灣新竹 · 正在找 AI × Web3、交易所產品／專案 PM 職缺</span><span class="en">Hsinchu, Taiwan · Open to AI × Web3 and exchange product / project PM roles</span></span>
+      <h1 translate="no">Claire Lee</h1>
+      <p class="role"><span class="zh">AI × Web3 產品 PM</span><span class="en">AI × Web3 Product Manager</span></p>
+      <p class="lead"><span class="zh">十年以上技術產品與專案管理經驗，橫跨渣打銀行核心系統移轉、企業平台與全球 AIoT 專案。現在把這些交付經驗用在 AI × Web3：自己做產品、寫規格、定驗收標準，讓 AI 實作，再親自把關品質。</span><span class="en">10+ years in technical product and project management, from a core-banking migration at Standard Chartered to enterprise platforms and global AIoT programs. Now I apply that delivery discipline to AI × Web3: I build products, write the specs and acceptance criteria, let AI implement, and own the quality gate.</span></p>
+      <div class="figs">
+        <div><b>10+</b><span class="zh">年技術產品與專案經驗</span><span class="en">years in tech product &amp; delivery</span></div>
+        <div><b>500K+</b><span class="zh">用戶的金融平台零停機移轉</span><span class="en">users on a zero-downtime banking migration</span></div>
+        <div><b>$3M+</b><span class="zh">全球 AIoT 專案組合，200+ 利害關係人</span><span class="en">AIoT portfolio, 200+ stakeholders</span></div>
+        <div><b>25+</b><span class="zh">篇 Web3 與 AI 產品分析文章</span><span class="en">articles on Web3 &amp; AI products</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn main" href="https://clairelee1010.github.io/macro-attribution-dashboard/"><span class="zh">試用我的產品 MacroBrain ↗</span><span class="en">Try my product, MacroBrain ↗</span></a>
+        <a class="btn" href="mailto:penny3838@gmail.com"><span class="zh">寄信給我</span><span class="en">Email me</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/claire-lee10/">LinkedIn ↗</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 470" role="img" aria-label="區塊鏈區塊、AI 代理節點與市場儀表板的插圖">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient>
+      </defs>
+      <circle cx="350" cy="190" r="168" fill="url(#sun)" opacity=".55"/>
+      <ellipse cx="290" cy="440" rx="250" ry="22" fill="#10223a" opacity=".14"/>
+      <g fill="none" stroke="#10223a" stroke-width="4" stroke-linecap="round" opacity=".85">
+        <path d="M150 330 L230 300"/><path d="M300 300 L370 330"/><path d="M440 330 L470 300"/>
+      </g>
+      <g>
+        <g class="fl1"><path d="M70 320 l50-22 l50 22 l-50 22z" fill="#ffffff"/><path d="M70 320 v60 l50 22 v-60z" fill="#d6ecf8"/><path d="M170 320 v60 l-50 22 v-60z" fill="#a9d6ee"/>
+        </g><g class="fl2"><path d="M230 290 l50-22 l50 22 l-50 22z" fill="#ffffff"/><path d="M230 290 v60 l50 22 v-60z" fill="#d6ecf8"/><path d="M330 290 v60 l-50 22 v-60z" fill="#a9d6ee"/>
+        </g><g class="fl3"><path d="M370 320 l50-22 l50 22 l-50 22z" fill="#ff7a1a"/><path d="M370 320 v60 l50 22 v-60z" fill="#ef6a0c"/><path d="M470 320 v60 l-50 22 v-60z" fill="#c95300"/>
+        </g>
+        <text class="fl1" x="120" y="328" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="15" fill="#10223a">KYC</text>
+        <text class="fl2" x="280" y="298" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="15" fill="#10223a">Data</text>
+        <text class="fl3" x="420" y="328" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="15" fill="#10223a">Ship</text>
+      </g>
+      <g>
+        <rect x="64" y="58" width="250" height="168" rx="16" fill="url(#glass)" stroke="#10223a" stroke-width="3"/>
+        <rect x="64" y="58" width="250" height="34" rx="16" fill="#10223a"/><rect x="64" y="76" width="250" height="16" fill="#10223a"/>
+        <circle cx="86" cy="75" r="5" fill="#ff7a1a"/><circle cx="104" cy="75" r="5" fill="#4fb3e8"/><circle cx="122" cy="75" r="5" fill="#ffffff"/>
+        <text x="296" y="80" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="#ffffff">MacroBrain</text>
+        <polyline points="88,190 120,170 150,178 180,140 212,150 244,118 290,108" fill="none" stroke="#4fb3e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="290" cy="108" r="7" fill="#ff7a1a"/>
+        <g fill="#10223a" opacity=".18"><rect x="88" y="198" width="26" height="12" rx="3"/><rect x="122" y="198" width="44" height="12" rx="3"/><rect x="174" y="198" width="34" height="12" rx="3"/></g>
+      </g>
+      <g>
+        <circle cx="452" cy="138" r="78" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".7"/>
+        <circle cx="452" cy="138" r="56" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".9"/>
+        <circle cx="452" cy="138" r="38" fill="#10223a"/>
+        <path d="M434 130 a18 18 0 0 1 36 0 v10 a18 18 0 0 1-36 0z" fill="#4fb3e8"/>
+        <circle cx="445" cy="134" r="4" fill="#10223a"/><circle cx="459" cy="134" r="4" fill="#10223a"/>
+        <path d="M452 100 v-12" stroke="#10223a" stroke-width="4" stroke-linecap="round"/><circle cx="452" cy="84" r="6" fill="#ff7a1a"/>
+        <text x="452" y="238" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="16" fill="#10223a">AI agent</text>
+      </g>
+      <path d="M314 150 C 360 150, 372 138, 396 138" fill="none" stroke="#10223a" stroke-width="3" stroke-dasharray="6 7"/>
+      <path d="M452 248 C 452 266, 436 276, 424 294" fill="none" stroke="#10223a" stroke-width="3" stroke-dasharray="6 7"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:26px}
+.sec-head p{color:var(--mute);max-width:62ch}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.feature .left{padding:clamp(22px,3vw,36px)}
+.feature .right{padding:clamp(22px,3vw,36px);background:#10223a;color:#e8f1f8}
+.tag{font-size:13.5px;font-weight:600;color:var(--acc2)}
+.feature h3{font-size:clamp(26px,3vw,34px);margin:8px 0 12px}
+.feature ul{margin:16px 0 0;padding-left:20px}
+.feature li{margin:6px 0}
+.links2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}
+.chip.hot{background:var(--acc);border-color:var(--acc);color:#10223a}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.big b{display:block;font:700 34px Outfit,sans-serif;color:#ffb27a}
+.big span{font-size:14px;color:#b9cadb}
+.right h4{margin:22px 0 8px;font:600 16px Outfit,"Noto Sans TC",sans-serif}
+.right p{font-size:15px;color:#cfdbe7}
+@media(max-width:860px){.feature{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="featured">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">代表作品</span><span class="en">Featured product</span></h2>
+      <p><span class="zh">從需求、驗收到上線都由我負責；程式主要由 AI 實作。</span><span class="en">I own requirements, acceptance and release; AI does most of the implementation.</span></p>
+    </div>
+    <article class="feature">
+      <div class="left">
+        <span class="tag"><span class="zh">Web3 研究與學習平台 · 線上運作中</span><span class="en">Web3 research &amp; learning platform · Live</span></span>
+        <h3 translate="no">MacroBrain · Claire’s Web3 Intelligence</h3>
+        <p><span class="zh">幫新手從一則消息開始，核對來源與時間、做出判斷，再和有日期的市場快照比對。不需要連錢包、入金或真實下單。</span><span class="en">Helps newcomers start from a headline, check its source and time, make a call, then compare it with a dated market snapshot. No wallet, deposits or real orders.</span></p>
+        <ul>
+          <li><span class="zh">新聞研究：標示來源、發布時間與官方網域，提供反證查找入口，不把標題當成已查證的事實</span><span class="en">News research with sources, timestamps, official domains and a counter-evidence path — headlines are never treated as verified facts</span></li>
+          <li><span class="zh">行情、預測市場（Polymarket／Kalshi）與鏈上資料分開呈現，每筆標示來源與觀測時間</span><span class="en">Prices, prediction markets (Polymarket / Kalshi) and on-chain data kept separate, each with source and observation time</span></li>
+          <li><span class="zh">3D 加密城市、築島遊戲、區塊鏈與交易模擬，中英雙語</span><span class="en">3D crypto city, island-building game, blockchain and trading simulators, in Chinese and English</span></li>
+        </ul>
+        <div class="links2">
+          <a class="chip hot" href="https://clairelee1010.github.io/macro-attribution-dashboard/"><span class="zh">開啟網站 ↗</span><span class="en">Open the site ↗</span></a>
+          <a class="chip" href="https://github.com/Clairelee1010/macro-attribution-dashboard">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="right">
+        <div class="big">
+          <div><b>228</b><span class="zh">項自動化測試全數通過</span><span class="en">automated tests passing</span></div>
+          <div><b>4</b><span class="zh">種螢幕寬度的瀏覽器驗收</span><span class="en">screen widths in browser acceptance</span></div>
+          <div><b>30+</b><span class="zh">個 GitHub Actions 資料與測試流程</span><span class="en">GitHub Actions data &amp; test workflows</span></div>
+          <div><b>7</b><span class="zh">個公開資料來源</span><span class="en">public data sources</span></div>
+        </div>
+        <h4><span class="zh">我怎麼驗收 AI 的交付</span><span class="en">How I accept AI-delivered work</span></h4>
+        <p><span class="zh">一次整合版交付時，AI 宣稱測試全部通過、沒有覆蓋正式資料。我讓第二個 AI 依我的驗收清單獨立複核，發現兩組瀏覽器測試其實失敗、市場資料會從 3,029 筆倒退成 500 筆，還有一個測試被改鬆。全部在上線前修正。</span><span class="en">When an AI reported every test passing and no production data touched, I had a second AI review it against my acceptance checklist. It found two failing browser suites, a data rollback from 3,029 records to 500, and a weakened test — all fixed before release.</span></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.how{background:#10223a;color:#e8f1f8}
+.how h2{color:#fff}
+.how .sec-head p{color:#b9cadb}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.st{position:relative;padding:22px 22px 22px 0;border-top:3px solid #2a4566}
+.st.on{border-top-color:var(--acc)}
+.st b{display:block;font:600 19px Outfit,"Noto Sans TC",sans-serif;color:#fff;margin:14px 0 8px}
+.st p{font-size:15px;color:#c4d3e2}
+.st small{display:block;margin-top:12px;font-size:13.5px;color:#ffb27a;line-height:1.45}
+.st i{position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:#10223a;border:3px solid #2a4566}
+.st.on i{border-color:var(--acc);background:var(--acc)}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">我的工作方式</span><span class="en">How I work</span></h2>
+      <p><span class="zh">先找出真正的問題，把「怎樣算完成」寫清楚，再讓 AI 動手，最後由我驗收才上線。</span><span class="en">Find the real problem, define what “done” means, let AI build, and ship only after I accept it.</span></p>
+    </div>
+    <div class="flow">
+      <div class="st"><i></i><b><span class="zh">先定義問題</span><span class="en">Define the problem</span></b><p><span class="zh">從使用者痛點和證據開始，不從功能開始。</span><span class="en">Start from user pain and evidence, not from a feature.</span></p><small><span class="zh">例：新手分不清消息的來源和時間</span><span class="en">e.g. newcomers can't tell a headline's source or time</span></small></div>
+      <div class="st"><i></i><b><span class="zh">寫規格與驗收標準</span><span class="en">Spec and acceptance criteria</span></b><p><span class="zh">工單寫清楚通過條件，以及哪些東西不能碰。</span><span class="en">Every ticket states its pass conditions and what must not change.</span></p><small><span class="zh">例：正式資料只能以較新的為準</span><span class="en">e.g. production data may only move forward</span></small></div>
+      <div class="st"><i></i><b><span class="zh">AI 實作</span><span class="en">AI implements</span></b><p><span class="zh">程式與測試由 AI 寫，我審查變更內容。</span><span class="en">AI writes the code and tests; I review the changes.</span></p><small><span class="zh">ChatGPT／Codex、Claude</span><span class="en">ChatGPT / Codex, Claude</span></small></div>
+      <div class="st on"><i></i><b><span class="zh">獨立驗收才上線</span><span class="en">Independent acceptance</span></b><p><span class="zh">不讓同一個 AI 自己驗收自己：重跑測試、比對資料、檢查測試有沒有被改鬆。</span><span class="en">The builder never grades itself: rerun tests, diff the data, check for weakened tests.</span></p><small><span class="zh">例：上線前攔下資料從 3,029 筆倒退成 500 筆</span><span class="en">e.g. caught a rollback from 3,029 records to 500 before release</span></small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--mute);font-size:15px}
+.card .q{color:var(--ink);font-weight:600;font-size:15px}
+.card .stack2{font-size:13.5px;color:var(--ink);font-weight:500}
+.card .go{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;color:var(--acc2);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.card .go:hover{text-decoration:underline}
+</style>
+<section class="band alt" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">AI 與合規作品</span><span class="en">AI &amp; compliance products</span></h2>
+      <p><span class="zh">為銀行法遵團隊與 Web3 使用者做的工具，聚焦 KYC／KYA 與鏈上風險。</span><span class="en">Tools for bank compliance teams and Web3 users, focused on KYC / KYA and on-chain risk.</span></p>
+    </div>
+    <div class="grid" id="prod"></div>
+  </div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:12px}
+.case h3{font-size:22px}
+.case p{color:var(--mute)}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.case .note{font-size:14px;color:var(--mute);margin-top:auto}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">交易所 PM 案例</span><span class="en">Exchange PM case studies</span></h2>
+      <p><span class="zh">以虛構交易所 NovaEx 為例，處理資金「進來」與「出去」的兩端，比較 MAX、BitoPro、Binance、Bybit 的流程。</span><span class="en">Using a fictional exchange, NovaEx, covering how money comes in and goes out, benchmarked against MAX, BitoPro, Binance and Bybit.</span></p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <span class="tag"><span class="zh">資金進來</span><span class="en">Money in</span></span>
+        <h3><span class="zh">KYC 開戶到首次入金</span><span class="en">From KYC onboarding to first deposit</span></h3>
+        <p><span class="zh">把註冊、身分驗證、綁定銀行、首次台幣入金重新設計，目標是提高註冊後 7 天內的首次入金率，同時不省略任何法定 KYC 步驟。</span><span class="en">Redesigns sign-up, identity verification, bank linking and first TWD deposit to lift the 7-day first-deposit rate without dropping any mandatory KYC step.</span></p>
+        <div class="steps"><span>PRD</span><span class="zh">競品比較</span><span class="en">Benchmark</span><span class="zh">訪談大綱</span><span class="en">Interview guide</span><span class="zh">驗收標準</span><span class="en">Acceptance criteria</span></div>
+      </article>
+      <article class="case">
+        <span class="tag"><span class="zh">資金出去</span><span class="en">Money out</span></span>
+        <h3><span class="zh">提幣加上 Travel Rule</span><span class="en">Withdrawals with the Travel Rule</span></h3>
+        <p><span class="zh">配合台灣 Travel Rule 的實施，把「收款方是誰」的判斷提前到輸入地址時，對方交易所未確認就暫緩、不直接上鏈，降低提幣失敗與客訴。</span><span class="en">Built around Taiwan's Travel Rule: the recipient type is decided as the address is entered, and transfers pause rather than broadcast when the receiving exchange hasn't confirmed.</span></p>
+        <div class="steps"><span>PRD</span><span class="zh">流程圖</span><span class="en">Flow diagram</span><span class="zh">法規整理</span><span class="en">Regulation brief</span><span class="zh">訪談大綱</span><span class="en">Interview guide</span></div>
+      </article>
+    </div>
+    <div class="links2"><a class="chip hot" href="mailto:penny3838@gmail.com?subject=PRD%20request"><span class="zh">來信索取完整 PRD</span><span class="en">Request the full PRDs</span></a><span style="align-self:center;color:var(--mute);font-size:14px"><span class="zh">也可以在面試時現場說明</span><span class="en">or walk through them in an interview</span></span></div>
+  </div>
+</section>
+
+<style>
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.pm ul{padding-left:20px;margin:16px 0 0}.pm li{margin:6px 0}
+.gantt{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.gantt h3{font-size:18px;margin-bottom:4px}
+.gantt .sub{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px) calc(100%/15))}
+.bar{position:absolute;height:11px;border-radius:4px}
+.bar.p{top:3px;border:1.5px solid var(--mute)}
+.bar.a{top:17px;background:var(--acc)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.deliv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.deliv div{border-left:3px solid var(--acc);padding:4px 0 4px 12px}
+.deliv b{display:block;font:600 16px Outfit,"Noto Sans TC",sans-serif}
+.deliv span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.pm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="pm">
+  <div class="wrap">
+    <div class="pm">
+      <div>
+        <h2><span class="zh">專案管理產出物</span><span class="en">Project delivery artifacts</span></h2>
+        <p style="margin-top:14px"><span class="zh">大型壽險公司新總部的智慧辦公建置案（已去識別化）。我是執行專案經理，負責六套系統、兩棟大樓、約 70 間會議室，以及網路、室裝、機電等多家外部廠商的協調。</span><span class="en">A smart-office build for a large insurer's new headquarters (de-identified). As executive project manager I coordinated six systems, two towers, about 70 meeting rooms and multiple external vendors.</span></p>
+        <ul>
+          <li><span class="zh">甘特圖、WBS 與資源分配，前置延誤時重排各樓層時程</span><span class="en">Gantt, WBS and resourcing; re-planning floors when upstream work slipped</span></li>
+          <li><span class="zh">RAID log 管理風險、假設、問題與相依</span><span class="en">RAID log for risks, assumptions, issues and dependencies</span></li>
+          <li><span class="zh">以「分數 > 90 且無 A 級 bug」作為各系統的驗收門檻</span><span class="en">Quality gate per system: score above 90 and no A-level bugs</span></li>
+          <li><span class="zh">每週進度報告與會議議題清單</span><span class="en">Weekly status report and meeting agenda</span></li>
+        </ul>
+        <div class="deliv">
+          <div><b>RAID log</b><span class="zh">26 項，可篩選</span><span class="en">26 items, filterable</span></div>
+          <div><b>Roadmap</b><span class="zh">原定與實際對照</span><span class="en">Plan vs actual</span></div>
+          <div><b>Release notes</b><span class="zh">6 個元件的驗收結果</span><span class="en">Gate results for 6 components</span></div>
+          <div><b>RACI</b><span class="zh">利害關係人與溝通節奏</span><span class="en">Stakeholders &amp; cadence</span></div>
+        </div>
+      </div>
+      <div class="gantt">
+        <h3><span class="zh">配線晚 8 個月開工，驗收從 M11 移到 M14–M15</span><span class="en">Wiring started 8 months late; acceptance moved from M11 to M14–M15</span></h3>
+        <p class="sub"><span class="zh">M1 是專案啟動月，共 15 個月</span><span class="en">M1 is the kickoff month, 15 months shown</span></p>
+        <div id="gantt"></div>
+        <div class="key"><span><i style="border:1.5px solid var(--mute)"></i><span class="zh">原定</span><span class="en">Planned</span></span><span><i style="background:var(--acc)"></i><span class="zh">實際</span><span class="en">Actual</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 26px 26px;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px}
+.job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--sky)}
+.job.now::before{border-color:var(--acc)}
+.job .when{font-size:14px;color:var(--mute);font-weight:500;padding-top:2px}
+.job h3{font-size:19px}
+.job .org{font-size:15px;color:var(--mute);margin:2px 0 6px}
+.job p{font-size:15px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{font-size:18px;margin-bottom:10px}
+.box li{margin:6px 0;font-size:15px}
+.box ul{padding-left:18px;margin:0}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">經歷</span><span class="en">Experience</span></h2>
+      <p><span class="zh">從軟體工程師開始，走過金融、製造與企業平台，現在專注 AI × Web3 產品。</span><span class="en">Started as a software engineer; worked across finance, manufacturing and enterprise platforms; now focused on AI × Web3 products.</span></p>
+    </div>
+    <div class="tl" id="jobs"></div>
+    <div class="side">
+      <div class="box">
+        <h3><span class="zh">Web3 社群</span><span class="en">Web3 community</span></h3>
+        <ul>
+          <li><span class="zh">Moledao Web3 大使（2026 至今）</span><span class="en">Moledao Web3 Ambassador (2026–present)</span></li>
+          <li><span class="zh">Mighty DAO 專案貢獻者：AI 輔助支付流程、KYC／KYT 評估情境（2026 至今）</span><span class="en">Mighty DAO project contributor: AI-assisted payment flows, KYC/KYT scenarios (2026–present)</span></li>
+          <li><span class="zh">Kraken 大使</span><span class="en">Kraken Ambassador</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="zh">學歷</span><span class="en">Education</span></h3>
+        <ul>
+          <li><span class="zh">Southwest Minnesota State University 企業管理碩士（MBA）</span><span class="en">MBA, Southwest Minnesota State University</span></li>
+          <li><span class="zh">國立暨南國際大學 工程碩士</span><span class="en">MEng, National Chi Nan University</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+.post{display:block;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.post b{display:block;font:600 17px/1.35 Outfit,"Noto Sans TC",sans-serif}
+.post span{font-size:14px;color:var(--mute)}
+.post:hover b{text-decoration:underline}
+</style>
+<section class="band alt" id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">文章精選</span><span class="en">Selected writing</span></h2>
+      <a class="chip" href="https://medium.com/@claireli_79034"><span class="zh">Medium 全部文章 ↗</span><span class="en">All articles on Medium ↗</span></a>
+    </div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:#10223a;color:#e8f1f8}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{color:#fff}
+.contact p{color:#c4d3e2;margin-top:12px;max-width:52ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:600 clamp(18px,2.4vw,24px) Outfit,sans-serif}
+.mail a{text-decoration:none;color:#ffb27a}
+#copy{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #e8f1f8;background:transparent;color:#e8f1f8;font:600 15px Inter,sans-serif;cursor:pointer}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:600}
+footer{background:#10223a;color:#8ea3b9;font-size:13.5px;padding:0 max(5vw,16px) 28px}
+footer .wrap{border-top:1px solid #23395a;padding-top:18px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span class="zh">一起聊聊</span><span class="en">Let's talk</span></h2>
+      <p><span class="zh">我在找 AI × Web3、交易所與 FinTech 的產品或專案 PM 職缺，也歡迎合作與交流。</span><span class="en">I'm looking for product or project PM roles in AI × Web3, exchanges and FinTech, and I'm always happy to compare notes.</span></p>
+    </div>
+    <div>
+      <div class="mail"><a href="mailto:penny3838@gmail.com">penny3838@gmail.com</a><button id="copy" type="button"><span class="zh">複製 Email</span><span class="en">Copy email</span></button><span class="sr" id="said" aria-live="polite"></span></div>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/claire-lee10/">LinkedIn ↗</a>
+        <a href="https://github.com/Clairelee1010">GitHub ↗</a>
+        <a href="https://medium.com/@claireli_79034">Medium ↗</a>
+        <a href="https://x.com/ClaireLee_1010">X ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Claire Lee · <span class="zh">作品集網站</span><span class="en">Portfolio</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(z,e)=>`<span class="zh">${esc(z)}</span><span class="en">${esc(e)}</span>`;
+
+const prods=[
+ {t:'DeFi Compliance KYC Agent',zq:'銀行法遵團隊看不懂鏈上地址的風險',eq:'Bank compliance teams can\'t read on-chain address risk',zt:'輸入以太坊地址，30 秒內產出符合 MAS／FSC 格式的盡職調查 PDF，給傳統銀行法遵團隊使用。',et:'Takes an Ethereum address and produces MAS/FSC-format due-diligence PDFs in under 30 seconds, for bank compliance teams.',s:'LangGraph · Etherscan API v2 · WeasyPrint',u:'https://github.com/Clairelee1010/defi-kyc-agent'},
+ {t:'KYC Agent v2',zq:'只看單一地址，看不出資金從哪裡來',eq:'One address alone doesn\'t show where funds came from',zt:'加入錢包資產快照、健康分數、多錢包交易對手與資金流分析、可疑模式偵測，以及 RWA 資格篩選。',et:'Adds wallet snapshots, health scoring, multi-wallet counterparty and fund-flow analysis, suspicious-pattern detection and RWA eligibility screening.',s:'Python · Streamlit',u:'https://github.com/Clairelee1010/kyc-agent-v2'},
+ {t:'Compliance Workflow Mapper',zq:'SOP 是長篇文件，風險點藏在步驟裡',eq:'SOPs are long documents with risks buried in the steps',zt:'上傳 Word／PDF 的 SOP，自動擷取流程步驟、做規則式風險分析，產出流程圖與 PDF 報告。',et:'Upload a Word/PDF SOP to extract process steps, run rule-based risk analysis and generate flowcharts and PDF reports.',s:'Groq LLaMA · Mermaid · Streamlit',u:'https://github.com/Clairelee1010/compliance-workflow-mapper'},
+ {t:'Web3 Diagnostic Agent',zq:'DeFi 使用者卡關時不知道原因',eq:'DeFi users get stuck without knowing why',zt:'中英雙語的 DeFi 問題診斷助理，協助使用者找出交易或錢包問題的原因。',et:'A bilingual chatbot that diagnoses DeFi user issues with transactions and wallets.',s:'Groq LLaMA · Etherscan API · Streamlit',u:'https://github.com/Clairelee1010/web3-diagnostic-agent'},
+ {t:'AgentGuard Passport',zq:'代理錢包很新，使用者不知道怎麼安全使用',eq:'Agentic wallets are new and users don\'t know how to use them safely',zt:'Binance Wallet × BNB Chain Agent ID 黑客松作品：為 Agent ID 持有者記錄不可轉讓的學習完成紀錄，教大家安全使用代理錢包。',et:'Binance Wallet × BNB Chain Agent ID Hackathon entry: non-transferable learning-completion records that teach Agent ID holders to use agentic wallets safely.',s:'BNB Chain',u:'https://github.com/Clairelee1010/agentguard-passport'},
+ {t:'ETH Risk Monitor',zq:'鏈上風險要及早發現',eq:'On-chain risk needs to be spotted early',zt:'以太坊鏈上風險監控工具。',et:'An Ethereum on-chain risk monitoring tool.',s:'Python',u:'https://github.com/Clairelee1010/eth-risk-monitor'}
+];
+document.getElementById('prod').innerHTML=prods.map(p=>`<article class="card"><h3 translate="no">${esc(p.t)}</h3><p class="q">${bi('問題：'+p.zq,'Problem: '+p.eq)}</p><p>${bi(p.zt,p.et)}</p><span class="stack2">${esc(p.s)}</span><a class="go" href="${esc(p.u)}">GitHub ↗</a></article>`).join('');
+
+const plan=[['需求訪談','Discovery',1,3,0,0],['配線工程','Wiring',3,6,11,13],['硬體安裝','Hardware',7,8,12,14],['軟體佈署','Software',9,10,13,15],['測試與驗收','Test & accept',11,11,14,15]];
+const pct=m=>((m-1)/15*100).toFixed(2)+'%',w=(a,b)=>((b-a+1)/15*100).toFixed(2)+'%';
+document.getElementById('gantt').innerHTML=plan.map(r=>`<div class="row"><span>${bi(r[0],r[1])}</span><div class="track" role="img" aria-label="${esc(r[1])}: planned M${r[2]}–M${r[3]}${r[4]?`, actual M${r[4]}–M${r[5]}`:''}"><i class="bar p" style="left:${pct(r[2])};width:${w(r[2],r[3])}"></i>${r[4]?`<i class="bar a" style="left:${pct(r[4])};width:${w(r[4],r[5])}"></i>`:''}</div></div>`).join('');
+
+const jobs=[
+ ['2025 – 至今','2025 – now','資深技術專案經理','Senior Technical Project Manager','ADP','帶領四個全球 AIoT 專案（$3M+、200+ 利害關係人），四個月內完成五個全球雲端節點的部署，並負責從規格、廠商評選、議價到驗收結案的委外交付。','Lead four global AIoT initiatives ($3M+, 200+ stakeholders); deployed across five global cloud nodes in four months; own outsourced delivery from specs and vendor selection to acceptance and closeout.',1],
+ ['2020 – 2025','2020 – 2025','技術專案負責人','Technical Project Lead','Mirle Group','從 0 到 1 帶領 AI 物流平台，營運效率提升 90%；以敏捷規劃讓 50+ 人的工程交付速度提升 15%，系統可靠度提升 20%。','Led a 0-to-1 AI logistics platform that raised operational efficiency by 90%; lifted delivery velocity 15% across 50+ engineers; improved reliability 20%.',0],
+ ['2020','2020','專案經理','Project Manager','TCI Group','三個月內交付高併發企業資產管理平台，整合 RFID、門禁、工作流程與 IoT。','Delivered a high-concurrency enterprise asset platform in three months, integrating RFID, access control, workflow and IoT.',0],
+ ['2019 – 2020','2019 – 2020','軟體開發經理','Software Development Manager','Standard Chartered','支援服務 50 萬以上用戶的核心銀行系統零停機移轉；優化 API 金融流程，交易處理錯誤減少 90%。','Supported a zero-downtime core-banking migration for 500,000+ users; optimized API-driven financial workflows, cutting transaction errors by 90%.',0],
+ ['2015 – 2018','2015 – 2018','技術專案經理','Technical Project Manager','LITEON Technology','協調 10 個以上軟硬整合工作流，交付速度提升 25%，里程碑 100% 準時，推動智慧工廠專案。','Coordinated 10+ hardware-software workstreams, +25% delivery velocity and 100% on-time milestones on smart-factory initiatives.',0],
+ ['2013 – 2015','2013 – 2015','軟體工程師','Software Engineer','Arima Optoelectronics','開發後端系統與邏輯引擎，資料處理效率提升 50%，服務 300 名以上每日使用者。','Built backend systems and logic engines, improving data processing by 50% for 300+ daily users.',0]
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job${j[7]?' now':''}"><div class="when">${bi(j[0],j[1])}</div><div><h3>${bi(j[2],j[3])}</h3><div class="org">${esc(j[4])}</div><p>${bi(j[5],j[6])}</p></div></div>`).join('');
+
+const posts=[
+ ['Prediction Markets Don’t Predict the Future','What I learned building a cross-market intelligence product','prediction-markets-dont-predict-the-future-f3227fe94502'],
+ ['From Market Data to Market Intelligence','Why risk and confidence should never be the same score','from-market-data-to-market-intelligence-07e15c4feb9e'],
+ ['Beyond the Coldcard Myth','A defensive-architecture PRD template for Web3 PMs','beyond-the-coldcard-myth-a-defensive-architecture-prd-template-for-web3-pms-19310feae978'],
+ ['Web3 Product Case Study: Universal Exchanges','How Binance, Bitget, OKX and Coinbase pivot to multi-asset','web3-product-case-study-the-paradigm-shift-to-universal-exchanges-7d5fef59af61'],
+ ['Building a DeFi KYC Agent','Operationalizing AI-driven compliance workflows for Web3','building-a-defi-kyc-agent-operationalizing-ai-driven-compliance-workflows-for-web3-infrastructure-f90128302781'],
+ ['The Stablecoin Endgame','Traditional banks vs tech and Web3 giants','the-stablecoin-endgame-traditional-banks-vs-tech-web3-giants-21b0eb98c9e8'],
+ ['AI Agents Are a PM’s External Brain','Building a cross-market decision dashboard with an MVP mindset','ai-agents-arent-just-for-content-generation-they-re-a-pm-s-external-brain-building-a-b0c383ac6977'],
+ ['The Age of the Agentic Economy','Why Coinbase is building highways','the-age-of-the-agentic-economy-why-coinbase-is-building-highways-while-everyone-else-is-still-ed5b5583e767']
+];
+document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post" href="https://medium.com/@claireli_79034/${esc(p[2])}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></a>`).join('');
+
+const root=document.documentElement,btn=document.getElementById('lang');
+const setLang=l=>{root.lang=l==='en'?'en':'zh-Hant';btn.textContent=l==='en'?'中文':'EN';try{localStorage.setItem('cl-lang',l)}catch(e){}};
+let saved='zh';try{saved=localStorage.getItem('cl-lang')||(location.hash==='#en'?'en':((navigator.languages||[]).some(l=>/^zh/i.test(l))?'zh':((navigator.language||'').startsWith('en')?'en':'zh')))}catch(e){}
+setLang(saved);
+btn.addEventListener('click',()=>setLang(root.lang==='en'?'zh':'en'));
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('penny3838@gmail.com');cp.querySelector('.zh').textContent='已複製';cp.querySelector('.en').textContent='Copied';document.getElementById('said').textContent='Email copied'}catch(e){cp.querySelector('.zh').textContent='請手動複製';cp.querySelector('.en').textContent='Copy manually'}});
+}
+</script>
+</body>
+</html>
