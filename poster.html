@@ -52,7 +52,7 @@ nav .links a:hover{text-decoration:underline}
     <a class="me" href="#top" translate="no">Claire Lee</a>
     <div class="links">
       <a href="#featured"><span class="zh">代表作品</span><span class="en">Featured</span></a>
-      <a href="#products"><span class="zh">AI 與合規</span><span class="en">AI &amp; compliance</span></a>
+      <a href="#products"><span class="zh">AI 作品</span><span class="en">AI work</span></a>
       <a href="#cases"><span class="zh">交易所案例</span><span class="en">Exchange cases</span></a>
       <a href="#how"><span class="zh">工作方式</span><span class="en">How I work</span></a>
       <a href="#pm"><span class="zh">專案管理</span><span class="en">Delivery</span></a>
@@ -243,8 +243,8 @@ nav .links a:hover{text-decoration:underline}
 <section class="band alt" id="products">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="zh">AI 與合規作品</span><span class="en">AI &amp; compliance products</span></h2>
-      <p><span class="zh">為銀行法遵團隊與 Web3 使用者做的工具，聚焦 KYC／KYA 與鏈上風險。</span><span class="en">Tools for bank compliance teams and Web3 users, focused on KYC / KYA and on-chain risk.</span></p>
+      <h2><span class="zh">AI 作品</span><span class="en">AI work</span></h2>
+      <p><span class="zh">合規 AI 工具、Web3 應用，以及我從 0 到 1 建置的本機 AI 影片工作站與成果短片。</span><span class="en">AI compliance tools, Web3 apps, and the local AI film studio I built from 0 to 1, with the film it produced.</span></p>
     </div>
     <div class="grid" id="prod"></div>
   </div>
@@ -263,24 +263,24 @@ nav .links a:hover{text-decoration:underline}
 <section class="band" id="cases">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="zh">交易所 PM 案例</span><span class="en">Exchange PM case studies</span></h2>
+      <h2><span class="zh">交易所 PM 案例（進行中）</span><span class="en">Exchange PM case studies (in progress)</span></h2>
       <p><span class="zh">以虛構交易所 NovaEx 為例，處理資金「進來」與「出去」的兩端，比較 MAX、BitoPro、Binance、Bybit 的流程。</span><span class="en">Using a fictional exchange, NovaEx, covering how money comes in and goes out, benchmarked against MAX, BitoPro, Binance and Bybit.</span></p>
     </div>
     <div class="cases">
       <article class="case">
-        <span class="tag"><span class="zh">資金進來</span><span class="en">Money in</span></span>
+        <span class="tag"><span class="zh">資金進來 · 進行中</span><span class="en">Money in · In progress</span></span>
         <h3><span class="zh">KYC 開戶到首次入金</span><span class="en">From KYC onboarding to first deposit</span></h3>
         <p><span class="zh">把註冊、身分驗證、綁定銀行、首次台幣入金重新設計，目標是提高註冊後 7 天內的首次入金率，同時不省略任何法定 KYC 步驟。</span><span class="en">Redesigns sign-up, identity verification, bank linking and first TWD deposit to lift the 7-day first-deposit rate without dropping any mandatory KYC step.</span></p>
         <div class="steps"><span>PRD</span><span class="zh">競品比較</span><span class="en">Benchmark</span><span class="zh">訪談大綱</span><span class="en">Interview guide</span><span class="zh">驗收標準</span><span class="en">Acceptance criteria</span></div>
       </article>
       <article class="case">
-        <span class="tag"><span class="zh">資金出去</span><span class="en">Money out</span></span>
+        <span class="tag"><span class="zh">資金出去 · 進行中</span><span class="en">Money out · In progress</span></span>
         <h3><span class="zh">提幣加上 Travel Rule</span><span class="en">Withdrawals with the Travel Rule</span></h3>
         <p><span class="zh">配合台灣 Travel Rule 的實施，把「收款方是誰」的判斷提前到輸入地址時，對方交易所未確認就暫緩、不直接上鏈，降低提幣失敗與客訴。</span><span class="en">Built around Taiwan's Travel Rule: the recipient type is decided as the address is entered, and transfers pause rather than broadcast when the receiving exchange hasn't confirmed.</span></p>
         <div class="steps"><span>PRD</span><span class="zh">流程圖</span><span class="en">Flow diagram</span><span class="zh">法規整理</span><span class="en">Regulation brief</span><span class="zh">訪談大綱</span><span class="en">Interview guide</span></div>
       </article>
     </div>
-    <div class="links2"><a class="chip hot" href="mailto:penny3838@gmail.com?subject=PRD%20request"><span class="zh">來信索取完整 PRD</span><span class="en">Request the full PRDs</span></a><span style="align-self:center;color:var(--mute);font-size:14px"><span class="zh">也可以在面試時現場說明</span><span class="en">or walk through them in an interview</span></span></div>
+    <p style="margin-top:18px;color:var(--mute);font-size:14px"><span class="zh">兩份案例正在整理中，完成後會放上來。</span><span class="en">Both cases are still being written and will be posted when finished.</span></p>
   </div>
 </section>
 
@@ -436,9 +436,10 @@ const prods=[
  {t:'Compliance Workflow Mapper',zq:'SOP 是長篇文件，風險點藏在步驟裡',eq:'SOPs are long documents with risks buried in the steps',zt:'上傳 Word／PDF 的 SOP，自動擷取流程步驟、做規則式風險分析，產出流程圖與 PDF 報告。',et:'Upload a Word/PDF SOP to extract process steps, run rule-based risk analysis and generate flowcharts and PDF reports.',s:'Groq LLaMA · Mermaid · Streamlit',u:'https://github.com/Clairelee1010/compliance-workflow-mapper'},
  {t:'Web3 Diagnostic Agent',zq:'DeFi 使用者卡關時不知道原因',eq:'DeFi users get stuck without knowing why',zt:'中英雙語的 DeFi 問題診斷助理，協助使用者找出交易或錢包問題的原因。',et:'A bilingual chatbot that diagnoses DeFi user issues with transactions and wallets.',s:'Groq LLaMA · Etherscan API · Streamlit',u:'https://github.com/Clairelee1010/web3-diagnostic-agent'},
  {t:'AgentGuard Passport',zq:'代理錢包很新，使用者不知道怎麼安全使用',eq:'Agentic wallets are new and users don\'t know how to use them safely',zt:'Binance Wallet × BNB Chain Agent ID 黑客松作品：為 Agent ID 持有者記錄不可轉讓的學習完成紀錄，教大家安全使用代理錢包。',et:'Binance Wallet × BNB Chain Agent ID Hackathon entry: non-transferable learning-completion records that teach Agent ID holders to use agentic wallets safely.',s:'BNB Chain',u:'https://github.com/Clairelee1010/agentguard-passport'},
- {t:'ETH Risk Monitor',zq:'鏈上風險要及早發現',eq:'On-chain risk needs to be spotted early',zt:'以太坊鏈上風險監控工具。',et:'An Ethereum on-chain risk monitoring tool.',s:'Python',u:'https://github.com/Clairelee1010/eth-risk-monitor'}
+ {t:'ETH Risk Monitor',zq:'鏈上風險要及早發現',eq:'On-chain risk needs to be spotted early',zt:'以太坊鏈上風險監控工具。',et:'An Ethereum on-chain risk monitoring tool.',s:'Python',u:'https://github.com/Clairelee1010/eth-risk-monitor'},
+ {t:'Claire AI Film Studio',zq:'雲端影片生成要買點數，6GB 筆電能不能自己做短片？',eq:'Cloud video tools run on credits. Can a 6GB laptop make its own short films?',zt:'AI 工作站 0→1 的成果：兩天內建置本機 AI 短片工作站，模型選型（H3 換成 LTX，同尺寸快約 54 倍）、原生 1024×576 再後製到 1080p，做出 15 秒有聲短片，並以全片解碼驗收。付費影片 API 費用 NT$0。',et:'The result of my 0-to-1 AI studio build. In two days I set up a local AI short-film studio: model selection (H3 to LTX, about 54× faster at the same size), native 1024×576 upscaled to 1080p, a 15-second film with sound, signed off by full-file decode checks. NT$0 on paid video APIs.',s:'Codex CLI · OpenDesign TV (MCP) · ComfyUI · LTX-Video · FFmpeg',u:'film-studio.html',l:['看影片與建置紀錄 →','Watch the film & build log →']}
 ];
-document.getElementById('prod').innerHTML=prods.map(p=>`<article class="card"><h3 translate="no">${esc(p.t)}</h3><p class="q">${bi('問題：'+p.zq,'Problem: '+p.eq)}</p><p>${bi(p.zt,p.et)}</p><span class="stack2">${esc(p.s)}</span><a class="go" href="${esc(p.u)}">GitHub ↗</a></article>`).join('');
+document.getElementById('prod').innerHTML=prods.map(p=>`<article class="card"><h3 translate="no">${esc(p.t)}</h3><p class="q">${bi('問題：'+p.zq,'Problem: '+p.eq)}</p><p>${bi(p.zt,p.et)}</p><span class="stack2">${esc(p.s)}</span><a class="go" href="${esc(p.u)}">${p.l?bi(p.l[0],p.l[1]):'GitHub ↗'}</a></article>`).join('');
 
 const plan=[['需求訪談','Discovery',1,3,0,0],['配線工程','Wiring',3,6,11,13],['硬體安裝','Hardware',7,8,12,14],['軟體佈署','Software',9,10,13,15],['測試與驗收','Test & accept',11,11,14,15]];
 const pct=m=>((m-1)/15*100).toFixed(2)+'%',w=(a,b)=>((b-a+1)/15*100).toFixed(2)+'%';

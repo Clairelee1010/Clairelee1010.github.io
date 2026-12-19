@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claire AI Film Studio｜Claire Lee 作品集</title>
+<meta name="description" content="把 6GB 顯存筆電變成本機 AI 短片工作站：兩天從 0 到 1，模型選型、畫質升級、配音剪輯到解碼驗收。付費影片 API 費用 NT$0。">
+<meta property="og:title" content="Claire AI Film Studio — local AI short-film studio on a 6GB laptop">
+<meta property="og:image" content="https://clairelee1010.github.io/films/bitget-camel-poster.jpg">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--mute:light-dark(#4a5d73,#a3b6ca);--line:light-dark(#d9e5ee,#1e344b);--card:light-dark(#f3f8fc,#10223a);--sky:light-dark(#4fb3e8,#14476e);--skyink:light-dark(#10223a,#f2f8fd);--acc:#ff7a1a;--acc2:light-dark(#b04a00,#ff9a4d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Outfit,"Noto Sans TC",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+html[lang="en"] .zh,html:not([lang="en"]) .en{display:none!important}
+.band{padding-block:clamp(36px,5vw,64px);padding-inline:max(5vw,16px)}
+.alt{background:var(--card)}
+.wrap{max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav .me{font:600 19px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+nav a.back{text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a.back:hover{text-decoration:underline}
+#lang{min-height:44px;min-width:64px;border:1.5px solid var(--skyink);background:none;color:var(--skyink);border-radius:22px;font:600 15px Inter,sans-serif;cursor:pointer}
+#lang:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,4vw,48px)}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(34px,5.6vw,60px);font-weight:700;margin:8px 0 12px}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags>span{border:1.5px solid color-mix(in srgb,var(--skyink) 45%,transparent);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.player{margin-top:28px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(16,34,58,.25)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.cap{margin-top:12px;font-size:14px;max-width:80ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.stat b{display:block;font:700 34px Outfit,sans-serif;color:var(--acc2)}
+.stat span{color:var(--mute);font-size:14.5px}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--mute);margin-top:8px;max-width:66ch}
+.role{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.box h3{margin-bottom:8px}
+.box p,.box li{color:var(--mute);font-size:15px}
+.box ul{margin:0;padding-left:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:700 18px Outfit,sans-serif;color:var(--acc2)}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.dec{display:grid;gap:14px}
+.dec .box{border-left:4px solid var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg);border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{font-weight:600;background:var(--card)}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media (max-width:560px){nav .back.sec{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="poster.html#top" translate="no">Claire Lee</a>
+  <a class="back" href="poster.html#products"><span class="zh">← 回 AI 作品</span><span class="en">← Back to AI work</span></a>
+  <a class="back sec" href="index.html#work-ai"><span class="zh">側欄版</span><span class="en">Sidebar view</span></a>
+  <button id="lang" type="button" aria-label="Switch language">EN</button>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="kicker"><span class="zh">AI 工作流 · 本機生成 · 0 → 1</span><span class="en">AI workflow · Local generation · 0 → 1</span></div>
+    <h1 translate="no">Claire AI Film Studio</h1>
+    <p class="lead"><span class="zh">兩天內把一台 6GB 顯存的筆電，變成可重複使用的本機 AI 短片工作站：從硬體盤點、模型選型、畫質升級、配音剪輯，到逐檔解碼驗收，做出一支 15 秒有聲 1080p 短片。</span><span class="en">In two days I turned a 6GB-VRAM laptop into a reusable local AI short-film studio: hardware audit, model selection, quality upgrades, voice and edit, and file-level decode acceptance, ending in a 15-second 1080p film with sound.</span></p>
+    <div class="tags"><span>RTX 3060 Laptop 6GB</span><span>32GB RAM</span><span><span class="zh">付費影片 API：NT$0</span><span class="en">Paid video APIs: NT$0</span></span><span><span class="zh">安全沙盒全程開啟</span><span class="en">Sandbox kept on</span></span></div>
+
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="films/bitget-camel-poster.jpg" width="1920" height="1080">
+        <source src="films/bitget-camel.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="cap"><span class="zh">《杜拜駱駝也懂 Web3》｜15 秒 · 原生 1024×576 → 1080p · 24fps · AAC 立體聲。這是 #假如我是BitgetCMO 的非官方概念作品，未與 Bitget 合作；影片中的 QR Code 僅為示意，不含收款資訊。</span><span class="en">“Even Dubai’s camels get Web3” | 15 s · native 1024×576 → 1080p · 24fps · AAC stereo. An unofficial concept piece for #假如我是BitgetCMO, not affiliated with Bitget; any QR code shown is illustrative and carries no payment details.</span></p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>~54×</b><span><span class="zh">換掉主力模型後，同尺寸 3 秒片的生成速度差（46 分 49 秒 → 52 秒）</span><span class="en">Faster per 3-second shot after switching engines (46 m 49 s → 52 s)</span></span></div>
+      <div class="stat"><b>1024×576</b><span><span class="zh">6GB 顯存內驗證過的最高原生解析度，再後製到 1080p</span><span class="en">Highest native resolution verified within 6GB, then upscaled to 1080p</span></span></div>
+      <div class="stat"><b>4,586 MiB</b><span><span class="zh">正式片生成時的顯存峰值，沒有超過 6GB</span><span class="en">Peak VRAM for the final render, inside the 6GB budget</span></span></div>
+      <div class="stat"><b>NT$0</b><span><span class="zh">付費影片 API 與點數費用</span><span class="en">Spent on paid video APIs or credits</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">問題與分工</span><span class="en">Problem and roles</span></h2>
+      <p><span class="zh">雲端影片生成要買點數、有額度限制。我想知道：手邊這台筆電，能不能變成每天都能用的短片工作站？</span><span class="en">Cloud video generation runs on credits and quotas. The question: can the laptop I already own become a studio I can use every day?</span></p>
+    </div>
+    <div class="role">
+      <div class="box"><h3><span class="zh">我負責</span><span class="en">What I owned</span></h3><ul>
+        <li><span class="zh">限制條件：不付費、不關安全沙盒、不刪舊模型</span><span class="en">Constraints: no paid APIs, sandbox stays on, no old models deleted</span></li>
+        <li><span class="zh">模型選型與每一階段的驗收標準</span><span class="en">Model selection and acceptance criteria for every stage</span></li>
+        <li><span class="zh">劇本方向、分鏡審核、最終播放驗收</span><span class="en">Creative direction, storyboard review, final playback sign-off</span></li>
+      </ul></div>
+      <div class="box"><h3><span class="zh">AI 負責</span><span class="en">What AI did</span></h3><ul>
+        <li><span class="zh">ChatGPT：劇本、分鏡與製作規劃</span><span class="en">ChatGPT: script, storyboard and production plan</span></li>
+        <li><span class="zh">Codex CLI：透過 MCP 操作本機模型、建專案、後製</span><span class="en">Codex CLI: drove local models via MCP, built projects, post-production</span></li>
+        <li><span class="zh">OpenDesign TV：分鏡畫布與素材管理（49 個 MCP 工具）</span><span class="en">OpenDesign TV: storyboard canvas and assets (49 MCP tools)</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">從 0 到 1 的流程</span><span class="en">The 0-to-1 pipeline</span></h2>
+      <p><span class="zh">每一步都先用最小實驗證明可行，再往上加解析度和複雜度。</span><span class="en">Every step proved itself with the smallest possible test before adding resolution or complexity.</span></p>
+    </div>
+    <ol class="steps">
+      <li><div><b><span class="zh">硬體盤點</span><span class="en">Hardware audit</span></b><span><span class="zh">確認專用顯存只有 6GB（共享記憶體不算），模型與快取一律放 D 槽。</span><span class="en">Confirmed 6GB dedicated VRAM (shared memory doesn’t count); models and caches go on drive D.</span></span></div></li>
+      <li><div><b><span class="zh">工具與安全連線</span><span class="en">Tools and secure connection</span></b><span><span class="zh">安裝 OpenDesign TV 與 Codex CLI，保留預設安全沙盒；以實際握手成功（49 tools）為準，不以「已設定」當完成。</span><span class="en">Installed OpenDesign TV and Codex CLI with the default sandbox; counted it done only on a real handshake (49 tools), not on “enabled”.</span></span></div></li>
+      <li><div><b><span class="zh">3 秒最小實驗</span><span class="en">3-second minimum test</span></b><span><span class="zh">先用 H3 證明本機真的能推論：130GB 模型逐檔雜湊驗證，排除顯存不足與 Vulkan 中斷後，160×96 成功但要 46 分鐘。</span><span class="en">Proved local inference with H3 first: 130GB of weights hash-verified; after fixing VRAM and Vulkan failures, 160×96 worked but took 46 minutes.</span></span></div></li>
+      <li><div><b><span class="zh">換主力模型</span><span class="en">Switch the main engine</span></b><span><span class="zh">改用 LTX-Video 2B Distilled＋ComfyUI，同尺寸 52 秒；H3 保留當備用，加共用執行鎖避免兩個引擎搶 GPU。</span><span class="en">Moved to LTX-Video 2B Distilled + ComfyUI: 52 s at the same size. Kept H3 as backup, with a shared lock so engines never fight over the GPU.</span></span></div></li>
+      <li><div><b><span class="zh">逐級提高畫質</span><span class="en">Step up quality</span></b><span><span class="zh">512×288 → 768×448 → 1024×576；同一份素材比較三種放大方式，選 Real-ESRGAN 40% 混合。</span><span class="en">512×288 → 768×448 → 1024×576; compared three upscaling methods on the same clip and chose a 40% Real-ESRGAN blend.</span></span></div></li>
+      <li><div><b><span class="zh">分鏡、生成、配音剪輯</span><span class="en">Storyboard, render, voice and edit</span></b><span><span class="zh">四幕分鏡、固定同一隻墨鏡駱駝、逐鏡生成；加入中文配音、字幕、音效與品牌片尾。</span><span class="en">Four-scene storyboard, one locked camel character, shot-by-shot renders; added Mandarin voice, subtitles, sound and an end card.</span></span></div></li>
+      <li><div><b><span class="zh">解碼與播放驗收</span><span class="en">Decode and playback acceptance</span></b><span><span class="zh">不看 AI 的報告，直接檢查檔案本身：影音規格、全片解碼、實際播放。</span><span class="en">Checked the file itself, not the AI’s report: stream specs, full decode, real playback.</span></span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="zh">三個關鍵判斷</span><span class="en">Three key decisions</span></h2></div>
+    <div class="dec">
+      <div class="box"><h3><span class="zh">1. 能跑不等於能用：保留 H3，但換掉主力</span><span class="en">1. Working isn’t usable: keep H3, replace the default</span></h3><p><span class="zh">H3 證明了硬體可以推論，但 130GB 下載加上每鏡 46 分鐘，沒辦法日常製作。我沒有刪掉它，而是另建 V2.1，讓輕量蒸餾模型當預設，H3 留作備用。</span><span class="en">H3 proved the hardware could infer, but 130GB of downloads and 46 minutes per shot ruled out daily use. Instead of deleting it, I built V2.1 with a lightweight distilled model as the default and kept H3 as a fallback.</span></p></div>
+      <div class="box"><h3><span class="zh">2. 原生和輸出分開說</span><span class="en">2. Native and output resolution are reported separately</span></h3><p><span class="zh">成品是 1080p，但模型原生只生成 1024×576，其餘靠後製放大。對外一律這樣標示，不把放大說成原生 1080p，補幀也不能取代真正的動作。</span><span class="en">The film is 1080p, but the model renders 1024×576 natively and the rest is upscaling. I always label it that way: upscaling is never sold as native 1080p, and frame interpolation never stands in for real motion.</span></p></div>
+      <div class="box"><h3><span class="zh">3. 出問題先定位，不重做</span><span class="en">3. Locate the failure before redoing anything</span></h3><p><span class="zh">正式片在 Windows 點開顯示「伺服器執行失敗」。我沒有重跑生成，而是先用 FFprobe／FFmpeg 檢查：H.264 High／yuv420p、AAC 立體聲、15.000 秒、360 幀，全片解碼零錯誤，判定是播放器端的問題，檔案本身正常。過程中也靠驗收表抓到「誤傳成 4.6 秒舊測試片」。</span><span class="en">The final file showed a “server execution failed” error in Windows. Rather than re-render, I checked it with FFprobe/FFmpeg: H.264 High/yuv420p, AAC stereo, 15.000 s, 360 frames, full decode with zero errors. The fault was on the player side, not in the file. The acceptance sheet also caught an old 4.6-second test clip uploaded by mistake.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="zh">實測紀錄</span><span class="en">Benchmarks</span></h2>
+      <p><span class="zh">數字來自本機實測；兩個模型的設定不完全相同，只代表這次的對照。</span><span class="en">Measured locally; the two engines’ settings were not identical, so these figures describe this comparison only.</span></p>
+    </div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th><span class="zh">測試</span><span class="en">Test</span></th><th><span class="zh">原生解析度</span><span class="en">Native size</span></th><th><span class="zh">耗時</span><span class="en">Time</span></th><th><span class="zh">結果</span><span class="en">Result</span></th></tr></thead>
+      <tbody>
+        <tr><td>H3 NCNN Vulkan · 3 s</td><td class="n">160×96</td><td class="n">46 m 49 s</td><td><span class="zh">成功，72 幀</span><span class="en">Pass, 72 frames</span></td></tr>
+        <tr><td>LTX 2B Distilled · 3 s</td><td class="n">160×96</td><td class="n">52.46 s</td><td><span class="zh">成功，改為預設</span><span class="en">Pass, made default</span></td></tr>
+        <tr><td><span class="zh">LTX 圖片轉影片</span><span class="en">LTX image-to-video</span></td><td class="n">384×224</td><td class="n">43.65 s</td><td><span class="zh">成功</span><span class="en">Pass</span></td></tr>
+        <tr><td><span class="zh">V2.2 解析度測試</span><span class="en">V2.2 resolution test</span></td><td class="n">768×448</td><td class="n">100.85 s</td><td><span class="zh">顯存峰值 4,266 MiB</span><span class="en">Peak 4,266 MiB</span></td></tr>
+        <tr><td><span class="zh">V2.2 解析度測試</span><span class="en">V2.2 resolution test</span></td><td class="n">1024×576</td><td class="n">180.25 s</td><td><span class="zh">顯存峰值 4,586 MiB，選為正式規格</span><span class="en">Peak 4,586 MiB, chosen for production</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="role">
+      <div class="box"><h3><span class="zh">還沒做到的</span><span class="en">Not there yet</span></h3><ul>
+        <li><span class="zh">嘴型不是逐音素同步，只是嘴部有動作</span><span class="en">Lip movement is not phoneme-level sync</span></li>
+        <li><span class="zh">跨鏡頭的角色一致性仍有變化</span><span class="en">Character consistency still drifts between shots</span></li>
+        <li><span class="zh">合成配音的台灣腔自然度待改善</span><span class="en">The synthetic Taiwanese-Mandarin voice needs to sound more natural</span></li>
+      </ul></div>
+      <div class="box"><h3><span class="zh">下一步</span><span class="en">Next</span></h3><ul>
+        <li><span class="zh">V2.3：自然配音與精確嘴型同步</span><span class="en">V2.3: natural voice and accurate lip sync</span></li>
+        <li><span class="zh">V2.4：多鏡頭、跨場景角色一致性</span><span class="en">V2.4: multi-shot, cross-scene character consistency</span></li>
+        <li><span class="zh">把解碼與相容性檢查寫進固定的輸出流程</span><span class="en">Build decode and compatibility checks into the standard export step</span></li>
+      </ul></div>
+    </div>
+    <h3 style="margin:28px 0 12px"><span class="zh">使用工具</span><span class="en">Stack</span></h3>
+    <div class="stack" translate="no"><span>OpenDesign TV (MCP)</span><span>Codex CLI</span><span>ChatGPT</span><span>ComfyUI</span><span>LTX-Video 2B Distilled</span><span>H3 NCNN Vulkan</span><span>Real-ESRGAN</span><span>FFmpeg / FFprobe</span><span>Python 3.11 · PyTorch 2.6 · CUDA 12.4</span></div>
+    <p class="note"><span class="zh">品牌名稱與標誌屬於各自權利人，本頁僅作個人作品展示。</span><span class="en">Brand names and logos belong to their owners; shown here as personal portfolio work only.</span></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Claire Lee</span><a href="poster.html#contact"><span class="zh">聯絡我</span><span class="en">Contact</span></a></div></footer>
+
+<script>
+{
+const root=document.documentElement,btn=document.getElementById('lang');
+const setLang=l=>{root.lang=l==='en'?'en':'zh-Hant';btn.textContent=l==='en'?'中文':'EN';try{localStorage.setItem('cl-lang',l)}catch(e){}};
+let saved='zh';try{saved=localStorage.getItem('cl-lang')||((navigator.languages||[]).some(l=>/^zh/i.test(l))?'zh':((navigator.language||'').startsWith('en')?'en':'zh'))}catch(e){}
+setLang(saved);
+btn.addEventListener('click',()=>setLang(root.lang==='en'?'zh':'en'));
+}
+</script>
+</body>
+</html>
