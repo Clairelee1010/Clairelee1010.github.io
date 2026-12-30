@@ -1,7 +1,7 @@
-# Eval Suite v1 設計：Macro Attribution Dashboard（AI PM 決勝件）
+# Eval Suite v1 設計：Macro Attribution Dashboard
 
 **Claire Lee**｜設計定版 2026-12-31｜執行與結果：2027-01 公布（本文件為藍圖，無編造結果）
-目的：證明 AI 歸因品質，而不是宣稱。題材直接取自儀表板簡報與 Robi Copilot 問答，eval 結果反哺產品品質門。
+目的：以可重跑的評測量測 AI 歸因品質。題材直接取自儀表板簡報與 Robi Copilot 問答，eval 結果反哺產品品質門。
 
 ## 1. Golden Set 藍圖（50 題）
 
