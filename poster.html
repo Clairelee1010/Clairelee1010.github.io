@@ -160,7 +160,7 @@ nav .links a:hover{text-decoration:underline}
 .reel .wrap{padding-inline:max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:16px}
 .reel .wrap b{font:600 15px Outfit,"Noto Sans TC",sans-serif}
 .reel .wrap a{font-size:14px;font-weight:600}
-.track{display:flex;gap:18px;width:max-content;padding-inline:max(5vw,16px);animation:reel 60s linear infinite}
+.reel .track{display:flex;gap:18px;width:max-content;padding-inline:max(5vw,16px);animation:reel 60s linear infinite}
 .reel:hover .track,.reel:focus-within .track{animation-play-state:paused}
 @keyframes reel{to{transform:translateX(-50%)}}
 .shot{flex:none;width:clamp(250px,30vw,400px);text-decoration:none;color:var(--skyink)}
@@ -403,7 +403,7 @@ nav .links a:hover{text-decoration:underline}
 .gantt h3{font-size:18px;margin-bottom:4px}
 .gantt .sub{font-size:13.5px;color:var(--mute);margin-bottom:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:10px 0;font-size:14px}
-.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px) calc(100%/15))}
+.row .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px) calc(100%/15))}
 .bar{position:absolute;height:11px;border-radius:4px}
 .bar.p{top:3px;border:1.5px solid var(--mute)}
 .bar.a{top:17px;background:var(--acc)}
